@@ -59,5 +59,9 @@ jobs:
             echo "No package files changed. Skipping lint."
           else
             echo "Running g2 lint on changed directories: $DIRS"
+            echo 'cache-formats = md5-dict' >> metadata/layout.conf
+            g2 cache generate $DIRS
+            git restore metadata/layout.conf
+            cp -r metadata/md5-dict/* metadata/md5-cache/ 2>/dev/null || true
             g2 lint -disable-rule PG0802 $DIRS
           fi
